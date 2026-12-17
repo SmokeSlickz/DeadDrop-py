@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deaddrop"
+version = "0.1.0"
+description = "Multi-carrier steganography CLI with an authenticated encrypted envelope."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+dependencies = [
+    "argon2-cffi>=23.1.0",
+    "cryptography>=42.0.0",
+    "numpy>=1.26.0",
+    "pillow>=10.0.0",
+    "pypdf>=4.0.0",
+    "segno>=1.6.0",
+    "soundfile>=0.12.1",
+    "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+deaddrop = "deaddrop.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["deaddrop*"]
